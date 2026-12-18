@@ -1,0 +1,32 @@
+name: Build Android Theme APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build APK
+        run: |
+          unzip -o "준영라멘_테마_GitHub_빌드용.zip" -d project
+          cd project
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Junyoung-Ramen-Theme-APK
+          path: project/app/build/outputs/apk/debug/*.apk
